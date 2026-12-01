@@ -187,6 +187,7 @@ window.Cuerpo = (() => {
   }
 
   function agregar(id, def) { registro[id] = def; delete cache[id]; }
+  const existe = id => Object.hasOwn(registro, id);   // el celular usa uno de respaldo si un personaje no llegó
 
   // Cuadros ya dibujados para un agente; si su personaje no existe, se le inventa un bichito.
   function cuadros(agente) {
@@ -195,5 +196,5 @@ window.Cuerpo = (() => {
     return cache[clave];
   }
 
-  return {agregar, cuadros, pasos, espejo, andar, cerrados};
+  return {agregar, existe, cuadros, pasos, espejo, andar, cerrados};
 })();

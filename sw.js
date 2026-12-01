@@ -1,7 +1,7 @@
 // Guarda en caché SOLO los archivos de la app. Los datos (api.github.com y la carpeta datos/) van siempre por red.
 // VERSION y ARCHIVOS los escribe armar.py: correlo después de cualquier cambio para que los celulares bajen lo nuevo.
 // armar:inicio
-const VERSION = "oficina-80e2086d7a";
+const VERSION = "oficina-9ca9e7b823";
 const ARCHIVOS = [
   "./",
   "./index.html",
@@ -9,6 +9,10 @@ const ARCHIVOS = [
   "./app/app.css",
   "./app/inicio.js",
   "./app/carga.js",
+  "./app/firma.js",
+  "./app/envio.js",
+  "./app/buzon.js",
+  "./app/pedidos.js",
   "./app/pantallas.js",
   "./iconos/icono-192.png",
   "./iconos/icono-512.png",
@@ -22,6 +26,7 @@ const ARCHIVOS = [
   "./motor/cuerpo.js",
   "./motor/dom.js",
   "./motor/ficha.js",
+  "./motor/ficha-fondo.js",
   "./motor/menu.js",
   "./motor/mundo.js",
   "./motor/oficina.js",
@@ -29,6 +34,7 @@ const ARCHIVOS = [
   "./motor/paleta.js",
   "./motor/sectores.js",
   "./motor/zorrito.js",
+  "./motor/pedido.js",
   "./motor/pantallas.css",
   "./motor/oficina.css",
   "./motor/sector-arcade.js",

@@ -26,3 +26,20 @@
 .llave label{display:block;margin:0 0 6px;font-weight:700}
 .llave input{width:100%;min-height:44px;padding:8px 10px;color:var(--texto);background:var(--panel);border:2px solid var(--borde);border-radius:6px;font:inherit}
 .cajon a{color:var(--azul)}
+
+/* Buzón: la conversación arriba (con su propio scroll) y el cuadro para escribir abajo */
+.buzon-cel{display:flex;flex-direction:column;gap:10px}
+.buzon-cel .buzon-lista{min-height:120px}
+.buzon-form{display:flex;flex-direction:column;gap:6px;flex:none}
+.buzon-form textarea{width:100%;color:var(--texto);background:var(--panel);border:2px solid var(--borde);border-radius:6px;padding:8px;font:inherit}
+.buzon-form .acciones{margin:0;justify-content:space-between}
+.buzon-form .aviso{margin:0}
+label.btn{display:inline-flex;align-items:center}
+.msg-adjunto{font-size:.88rem;overflow-wrap:anywhere}
+.msg-estado{font-size:.8rem;font-weight:700;color:var(--crema)}
+.ajuste{margin:26px 0 6px;font-size:1.05rem}
+
+/* El cuadrito que vuelve a pedir el PIN antes de "Aceptar siempre" */
+.pin-pedir{width:min(360px,calc(100vw - 32px));padding:16px;color:var(--texto);background:#181425;border:2px solid rgba(234,212,170,.3);border-radius:12px}
+.pin-pedir::backdrop{background:rgba(24,20,37,.7)}
+.pin-pedir p{margin:0 0 10px}

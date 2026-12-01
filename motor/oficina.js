@@ -67,8 +67,8 @@ window.Oficina = (() => {
       if (ve(p.b.x, p.b.y - 16, 40, 40)) Bichos.dibujar(ctx, p, t, globos);
     });
     Cielo.anochecer(ctx, visibles, rango, noche, t);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    Bichos.globitos(ctx, globos, Camara.aPantalla, Camara.zoom(), lienzo.width);
+    Camara.texto(ctx);
+    Bichos.globitos(ctx, globos, Camara.aPantalla, Camara.zoom(), Camara.ancho());
     if (foco) llenarTarjeta(foco);
     requestAnimationFrame(dibujar);
   }

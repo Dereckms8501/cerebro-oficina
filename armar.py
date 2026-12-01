@@ -16,9 +16,10 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 MOTOR = AQUI / "motor"
 LISTA_BLANCA = ["agentes-vista.js", "andar.js", "bichos.js", "camara.js", "cerca.js", "cielo.js", "cuerpo.js", "dom.js",
-                "ficha.js", "menu.js", "mundo.js", "oficina.js", "pagina.js", "paleta.js", "sectores.js", "zorrito.js",
-                "pantallas.css", "oficina.css"]
-PROPIOS = ["index.html", "manifest.json", "app/app.css", "app/inicio.js", "app/carga.js", "app/pantallas.js",
+                "ficha.js", "ficha-fondo.js", "menu.js", "mundo.js", "oficina.js", "pagina.js", "paleta.js", "sectores.js", "zorrito.js",
+                "pedido.js", "pantallas.css", "oficina.css"]
+PROPIOS = ["index.html", "manifest.json", "app/app.css", "app/inicio.js", "app/carga.js", "app/firma.js", "app/envio.js",
+           "app/buzon.js", "app/pedidos.js", "app/pantallas.js",
            "iconos/icono-192.png", "iconos/icono-512.png", "iconos/apple-touch-icon.png"]
 
 
