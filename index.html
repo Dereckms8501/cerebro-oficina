@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#181425">
+<meta name="referrer" content="no-referrer">
+<title>Oficina del Cerebro</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="stylesheet" href="motor/pantallas.css">
+<link rel="stylesheet" href="motor/oficina.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<svg class="iconos" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-oficina" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6.5 9.5V20h11V9.5M10 20v-5h4v5"/></symbol>
+  <symbol id="i-agentes" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.4-.3 4.2 1.2 4.7 4.3"/></symbol>
+  <symbol id="i-hoy" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M8 14h5M8 17h8"/></symbol>
+  <symbol id="i-historial" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+</svg>
+<h1 class="solo-lector">Oficina del Cerebro</h1>
+<div class="oficina" id="oficina">
+  <canvas id="lienzo" tabindex="0" role="application" aria-roledescription="oficina" aria-label="Oficina pixelada con los agentes del Cerebro, vista como un edificio de varios pisos. Se recorre arrastrando o con las flechas; tocar un personaje abre su ficha."></canvas>
+  <div class="tarjeta" id="tarjeta" hidden></div>
+</div>
+<nav class="menu" aria-label="Menú de la app">
+  <button id="menu-boton" class="redondo" type="button" aria-expanded="false" aria-controls="menu-barra" aria-label="Menú"><svg><use href="#i-menu"/></svg></button>
+  <div id="menu-barra" class="menu-barra" hidden>
+    <button type="button" class="opcion" id="ir-oficina"><span class="icono"><svg><use href="#i-oficina"/></svg></span><span class="nombre">Oficina</span></button>
+    <button type="button" class="opcion" data-vista="agentes"><span class="icono"><svg><use href="#i-agentes"/></svg></span><span class="nombre">Agentes</span></button>
+    <button type="button" class="opcion" data-vista="hoy"><span class="icono"><svg><use href="#i-hoy"/></svg></span><span class="nombre">Hoy</span></button>
+    <button type="button" class="opcion" data-vista="historial"><span class="icono"><svg><use href="#i-historial"/></svg></span><span class="nombre">Historial</span></button>
+    <button type="button" class="opcion" data-vista="ajustes"><span class="icono"><svg><use href="#i-ajustes"/></svg></span><span class="nombre">Ajustes</span></button>
+  </div>
+</nav>
+<div class="esquina">
+  <p class="indicador"><span id="hora"></span> · <b id="cuantos">0</b> trabajando</p>
+  <p class="datos-aviso" id="datos-aviso" role="status"></p>
+</div>
+<section id="cajon-agentes" class="cajon" role="dialog" aria-labelledby="t-agentes" hidden>
+  <header><h2 id="t-agentes">Agentes</h2><button class="cajon-cerrar" type="button" aria-label="Cerrar Agentes">×</button></header>
+  <div class="cajon-cuerpo" id="vista-agentes">
+    <div id="filtros" class="filtros" role="group" aria-label="Filtrar por estado"></div>
+    <div id="rejilla" class="rejilla"></div>
+  </div>
+</section>
+<section id="cajon-hoy" class="cajon" role="dialog" aria-labelledby="t-hoy" hidden>
+  <header><h2 id="t-hoy">Hoy</h2><button class="cajon-cerrar" type="button" aria-label="Cerrar Hoy">×</button></header>
+  <div class="cajon-cuerpo hoy" id="vista-hoy"></div>
+</section>
+<section id="cajon-historial" class="cajon ancho" role="dialog" aria-labelledby="t-historial" hidden>
+  <header><h2 id="t-historial">Últimas ejecuciones</h2><button class="cajon-cerrar" type="button" aria-label="Cerrar historial">×</button></header>
+  <div class="cajon-cuerpo"><div class="tabla"><table>
+    <thead><tr><th>Agente</th><th>Fecha</th><th>Duración</th><th>Resultado</th><th>Resumen</th></tr></thead>
+    <tbody id="historial"></tbody></table></div></div>
+</section>
+<section id="cajon-ajustes" class="cajon" role="dialog" aria-labelledby="t-ajustes" hidden>
+  <header><h2 id="t-ajustes">Ajustes</h2><button class="cajon-cerrar" type="button" aria-label="Cerrar Ajustes">×</button></header>
+  <div class="cajon-cuerpo">
+    <p class="intro">La llave deja que esta app lea, sin poder cambiar nada, los datos de la oficina que están en GitHub. Se guarda solo en este aparato.</p>
+    <form id="llave-form" class="llave" autocomplete="off">
+      <label for="llave">Llave de GitHub</label>
+      <input id="llave" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="acciones">
+        <button class="btn ok" type="submit">Guardar llave</button>
+        <button class="btn no" type="button" id="llave-borrar">Borrar llave</button>
+      </div>
+      <p id="llave-aviso" class="aviso" role="status"></p>
+    </form>
+    <p><a id="guia" href="#" target="_blank" rel="noopener noreferrer">Cómo crear la llave, paso a paso</a></p>
+  </div>
+</section>
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre">
+  <div class="ficha-caja">
+    <button class="cerrar" id="ficha-cerrar" type="button" aria-label="Cerrar ficha">×</button>
+    <canvas id="ficha-lienzo" role="img"></canvas>
+    <div id="ficha-texto"></div>
+  </div>
+</dialog>
+<dialog class="cerca" id="cerca" aria-labelledby="cerca-nombre">
+  <canvas id="cerca-lienzo" role="img" aria-label="Personaje de cerca"></canvas>
+  <button class="cerrar" id="cerca-cerrar" type="button" aria-label="Cerrar vista ampliada">×</button>
+  <div class="cerca-texto" id="cerca-texto"></div>
+</dialog>
+<script src="app/inicio.js"></script>
+<!-- motor:inicio -->
+<script src="motor/paleta.js"></script>
+<script src="motor/sectores.js"></script>
+<script src="motor/sector-dojo.js"></script>
+<script src="motor/sector-biblioteca-muebles.js"></script>
+<script src="motor/sector-biblioteca.js"></script>
+<script src="motor/sector-consejo-muebles.js"></script>
+<script src="motor/sector-consejo.js"></script>
+<script src="motor/sector-mercado.js"></script>
+<script src="motor/sector-dormitorio.js"></script>
+<script src="motor/sector-cafe.js"></script>
+<script src="motor/sector-arcade.js"></script>
+<script src="motor/sector-taller-muebles.js"></script>
+<script src="motor/sector-taller-neon.js"></script>
+<script src="motor/sector-taller.js"></script>
+<script src="motor/cuerpo.js"></script>
+<script src="motor/zorrito.js"></script>
+<script src="motor/dom.js"></script>
+<script src="motor/cerca.js"></script>
+<script src="motor/ficha.js"></script>
+<script src="motor/menu.js"></script>
+<script src="motor/agentes-vista.js"></script>
+<script src="motor/cielo.js"></script>
+<script src="motor/mundo.js"></script>
+<script src="motor/camara.js"></script>
+<script src="motor/andar.js"></script>
+<script src="motor/bichos.js"></script>
+<script src="motor/oficina.js"></script>
+<script src="motor/pagina.js"></script>
+<!-- motor:fin -->
+<script src="app/carga.js"></script>
+<script src="app/pantallas.js"></script>
+</body>
+</html>

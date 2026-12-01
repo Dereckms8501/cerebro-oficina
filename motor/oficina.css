@@ -1,0 +1,35 @@
+/* Estilos base de la oficina: colores, lienzo, tarjeta al pasar el mouse, ficha e historial. Los usan el panel y la app del celular. */
+:root{--fondo:#181425;--panel:#262b44;--texto:#ffffff;--suave:#c0cbdc;--borde:#3a4466;--verde:#63c74d;--rojo:#f6757a;--azul:#2ce8f5;--crema:#ead4aa;--tinta:#181425}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.45 system-ui,"Segoe UI",sans-serif}
+.oficina{position:fixed;inset:0;width:100vw;height:100dvh;background:var(--fondo);line-height:0;overflow:hidden}
+canvas{display:block;margin:0 auto;image-rendering:pixelated;cursor:default;touch-action:manipulation}
+#lienzo{cursor:grab;touch-action:none}
+#lienzo.arrastrando{cursor:grabbing}
+#lienzo:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+.tarjeta{position:absolute;z-index:2;width:270px;max-width:calc(100% - 16px);line-height:1.4;font-size:.9rem;background:var(--crema);color:var(--tinta);border:3px solid var(--tinta);border-radius:4px;box-shadow:4px 4px 0 var(--tinta);padding:10px 12px;pointer-events:none}
+.tarjeta[hidden]{display:none}
+.tarjeta h2{margin:0 0 4px;font-size:1.05rem}
+.tarjeta p{margin:3px 0;overflow-wrap:anywhere}
+.tarjeta .gris{color:#3a4466}
+.est{font-weight:700}
+.est.trabajando{color:#124e89}.est.ok{color:#265c42}.est.error{color:#a22633}.est.trabado{color:#733e39}.est.espera{color:#8a5a00}.est.nunca{color:#3a4466}
+.tarjeta .resumen{font-style:italic}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.ficha{padding:0;border:3px solid var(--tinta);border-radius:6px;background:var(--crema);color:var(--tinta);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:6px 6px 0 var(--tinta)}
+.ficha::backdrop{background:rgba(24,20,37,.75)}
+.ficha-caja{position:relative;padding:14px 18px 18px;line-height:1.45}
+.ficha canvas{background:var(--panel);border:3px solid var(--tinta);border-radius:4px;max-width:100%}
+.ficha h2{margin:10px 0 0;font-size:1.3rem}
+.ficha h3{margin:12px 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.6px;color:#3a4466}
+.ficha p,.ficha ul{margin:0;overflow-wrap:anywhere}.ficha ul{padding-left:20px}
+.ficha .sector{color:#3a4466}
+.cerrar{position:absolute;top:8px;right:8px;width:40px;height:40px;font:700 1.5rem/1 system-ui,sans-serif;background:var(--tinta);color:var(--crema);border:0;border-radius:4px;cursor:pointer}
+.cerrar:focus-visible{outline-color:#0099db}
+.tabla{overflow-x:auto;background:var(--panel);border:1px solid var(--borde);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--suave);font-weight:600}tr:last-child td{border-bottom:0}
+td:last-child{overflow-wrap:anywhere}
+.res{font-weight:600;white-space:nowrap}.res.ok{color:var(--verde)}.res.error{color:var(--rojo)}

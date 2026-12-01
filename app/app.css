@@ -1,0 +1,28 @@
+/* Estilos propios de la app del celular (lo común viene del motor: motor/pantallas.css y motor/oficina.css). */
+.esquina{flex-direction:column;align-items:flex-end;gap:6px;top:max(14px,env(safe-area-inset-top))}
+.menu{top:max(14px,env(safe-area-inset-top))}
+.datos-aviso{margin:0;max-width:min(260px,calc(100vw - 100px));padding:4px 10px;border-radius:12px;background:rgba(24,20,37,.88);color:var(--suave);font-size:.75rem;line-height:1.3;text-align:right}
+.datos-aviso:empty{display:none}
+
+/* Hoy: el resumen del día */
+.hoy h3,.hoy h4,.hoy h5,.hoy h6{margin:18px 0 6px;color:var(--crema)}
+.hoy h3{font-size:1.2rem}.hoy h4{font-size:1.05rem}.hoy h5,.hoy h6{font-size:.95rem}
+.hoy p,.hoy li{overflow-wrap:anywhere}
+.hoy ul{padding-left:22px;margin:6px 0}
+.hoy li{margin:3px 0}
+
+/* Historial en pantalla angosta: cada ejecución como una tarjetita en vez de una tabla de 5 columnas */
+@media (max-width:600px){
+  .tabla thead{display:none}
+  .tabla table,.tabla tbody,.tabla tr,.tabla td{display:block}
+  .tabla tr{padding:8px 12px;border-bottom:1px solid var(--borde)}
+  .tabla td{padding:1px 0;border:0}
+  .tabla td:first-child{font-weight:700}
+  .tabla td:nth-child(2),.tabla td:nth-child(3),.tabla td:nth-child(4){display:inline-block;margin-right:10px;font-size:.85rem}
+  .tabla td:nth-child(2),.tabla td:nth-child(3){color:var(--suave)}
+}
+
+/* Ajustes: la llave */
+.llave label{display:block;margin:0 0 6px;font-weight:700}
+.llave input{width:100%;min-height:44px;padding:8px 10px;color:var(--texto);background:var(--panel);border:2px solid var(--borde);border-radius:6px;font:inherit}
+.cajon a{color:var(--azul)}

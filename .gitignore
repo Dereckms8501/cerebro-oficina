@@ -1,0 +1,4 @@
+# Datos de prueba locales (?datos=local): son privados, nunca se suben.
+datos/
+__pycache__/
+*.log
